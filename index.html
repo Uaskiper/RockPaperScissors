@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+<script>
+    //score inicialisation
+        var humanScore = 0;
+    var computerScore = 0;
+
+    //choice getting
+        function playGame() {
+        for (let i = 0; i < 5; i++) {
+    function getComputerChoice() {
+        let move = ["rock","paper","scissors"];
+        return move[Math.floor(Math.random()*3)];
+    }
+    function getHumanChoice() {
+        return prompt("What you choosing?");
+    }
+
+
+    // function that finds out who won
+    function playRound(humanChoice,computerChoice) {
+        humanChoice.toLowerCase();
+        if ((humanChoice == "rock" && computerChoice == "scissors")||(humanChoice == "paper" && computerChoice == "rock")||(humanChoice == "scissors" && computerChoice == "paper")) {
+            console.log("You won! "+humanChoice+" beats "+computerChoice);
+            humanScore++;
+        }
+        else if (humanChoice==computerChoice){
+            console.log("Tie");
+            i--;
+        }
+        else if ((computerChoice == "rock" && humanChoice == "scissors")||(computerChoice == "paper" && humanChoice == "rock")||(computerChoice == "scissors" && humanChoice == "paper")){
+            console.log("You lose! "+computerChoice+" beats "+humanChoice);
+            computerScore++;
+        }
+        console.log("Human score is "+humanScore+" and computer score is "+computerScore);
+    }
+    playRound(getHumanChoice(),getComputerChoice());
+        }
+        console.log("Human score is "+humanScore+" and computer score is "+computerScore);
+        if (humanScore >=3) {
+            console.log("Congrats! Human won!!!");
+        }
+        else if (computerScore >=3) {
+            console.log("Congrats! Computer won!!!");
+        }
+        else{
+            console.log("something is wrong");
+        }
+    }
+    playGame();
+
+</script>
+</html>
