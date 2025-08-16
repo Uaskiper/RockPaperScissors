@@ -6,56 +6,84 @@
     <title>Document</title>
 </head>
 <body>
-    
+    <div class="header"><h1>Rock paper scissors</h1></div><br>
+
+    <div class="result">result:</div><br><br>
+
+    <button class="rock">Rock🪨</button>
+    <button class="paper">Paper📄</button>
+    <button class="scissors">Scissors✂️</button>
 </body>
 <script>
-    //score inicialisation
-        var humanScore = 0;
+    var humanScore = 0;
     var computerScore = 0;
+    var result = document.querySelector(".result");
 
-    //choice getting
-        function playGame() {
-        for (let i = 0; i < 5; i++) {
-    function getComputerChoice() {
-        let move = ["rock","paper","scissors"];
-        return move[Math.floor(Math.random()*3)];
+    
+    
+        function getComputerChoice() {
+            let move = ["rock","paper","scissors"];
+            return move[Math.floor(Math.random()*3)];
+        }
+        getHumanChoice();
+        
+        function getHumanChoice() {
+        var rock = document.querySelector(".rock");
+            rock.addEventListener("click", () => {
+            console.log("rock");  
+            if (humanScore < 5 && computerScore < 5) {
+                playRound("rock",getComputerChoice());
+            }
+        });
+        
+        var paper = document.querySelector(".paper");
+            paper.addEventListener("click", () => {
+            console.log("paper");
+            if (humanScore < 5 && computerScore < 5) {
+                playRound("paper",getComputerChoice());
+            }    
+        });
+
+        var scissors= document.querySelector(".scissors");
+            scissors.addEventListener("click", () => {
+            console.log("scissors"); 
+            if (humanScore < 5 && computerScore < 5) {
+                playRound("scissors",getComputerChoice());
+            }
+        });
     }
-    function getHumanChoice() {
-        return prompt("What you choosing?");
-    }
 
+        function playRound(humanChoice,computerChoice) {
+                    
+            let score = document.createElement("h3");
+            let live = document.createElement("p");  
+            let final = document.createElement("h1");
 
-    // function that finds out who won
-    function playRound(humanChoice,computerChoice) {
-        humanChoice.toLowerCase();
         if ((humanChoice == "rock" && computerChoice == "scissors")||(humanChoice == "paper" && computerChoice == "rock")||(humanChoice == "scissors" && computerChoice == "paper")) {
-            console.log("You won! "+humanChoice+" beats "+computerChoice);
+            live.textContent = "You won! "+humanChoice+" beats "+computerChoice;
             humanScore++;
         }
         else if (humanChoice==computerChoice){
-            console.log("Tie");
-            i--;
+            live.textContent = "Tie";
         }
         else if ((computerChoice == "rock" && humanChoice == "scissors")||(computerChoice == "paper" && humanChoice == "rock")||(computerChoice == "scissors" && humanChoice == "paper")){
-            console.log("You lose! "+computerChoice+" beats "+humanChoice);
+            live.textContent = "You lose! "+computerChoice+" beats "+humanChoice;
             computerScore++;
         }
-        console.log("Human score is "+humanScore+" and computer score is "+computerScore);
+        score.textContent = "Human score is "+humanScore+" and computer score is "+computerScore;
+
+        if (humanScore >=5) {
+            final.textContent = "Congrats! Human won!!!";
+        }
+        else if (computerScore >=5) {
+            final.textContent = "Congrats! Computer won!!!";
+        }
+
+        result.appendChild(score);
+        result.appendChild(live);
+        result.appendChild(final);
+
     }
-    playRound(getHumanChoice(),getComputerChoice());
-        }
-        console.log("Human score is "+humanScore+" and computer score is "+computerScore);
-        if (humanScore >=3) {
-            console.log("Congrats! Human won!!!");
-        }
-        else if (computerScore >=3) {
-            console.log("Congrats! Computer won!!!");
-        }
-        else{
-            console.log("something is wrong");
-        }
-    }
-    playGame();
 
 </script>
 </html>
